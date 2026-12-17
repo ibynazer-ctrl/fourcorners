@@ -189,7 +189,7 @@ export default function Home() {
           {loading && (
             <div className="loading" role="status">
               <div className="bar" />
-              <p>Reading every clause and checking each quote against your document. This can take up to a minute.</p>
+              <p>Reading every clause and checking each quote against your document. Long contracts can take a minute or two.</p>
             </div>
           )}
           {error && <p className="error" role="alert">{error}</p>}

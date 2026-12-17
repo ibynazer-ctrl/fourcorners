@@ -74,3 +74,17 @@ test("analyzeContract gives a friendly busy message after everything fails", asy
   const fetchImpl = async () => new Response("overloaded", { status: 503 });
   await assert.rejects(analyzeContract("a".repeat(1200), { apiKey: "k", fetchImpl, wait: async () => {} }), /busy/);
 });
+
+test("asks for low thinking, and retries without it if the model rejects that", async () => {
+  const bodies = [];
+  const fetchImpl = async (url, opts) => {
+    const b = JSON.parse(opts.body); bodies.push(b);
+    if (b.generationConfig.thinkingConfig) return new Response('{"error":{"message":"thinking_level is not supported"}}', { status: 400 });
+    const text = JSON.stringify({ document_type: "nda", clauses: [] });
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }), { status: 200 });
+  };
+  const r = await analyzeContract("a".repeat(1200), { apiKey: "k", fetchImpl, wait: async () => {} });
+  assert.equal(bodies[0].generationConfig.thinkingConfig.thinkingLevel, "low");
+  assert.equal(bodies[1].generationConfig.thinkingConfig, undefined);
+  assert.equal(r.is_nda, true);
+});

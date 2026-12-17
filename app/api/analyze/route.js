@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { analyzeContract, pdfToText, validate, UserFacingError } from "../../../lib/analyze.js";
 
 export const runtime = "nodejs";
-export const maxDuration = 60; // long contracts plus retries can take a while
+export const maxDuration = 300; // the most the free Vercel plan allows; long contracts can take a while
 
 const MAX_PDF_BYTES = 4 * 1024 * 1024; // Vercel's request limit is about 4.5 MB
 
