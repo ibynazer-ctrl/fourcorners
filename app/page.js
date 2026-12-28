@@ -12,10 +12,6 @@ const MAX = 300000;
 // Hero document: [width %, kind] where kind is line, green mark or amber mark.
 const DOC = [[50, "h"], [100, ""], [94, ""], [86, "g"], [97, ""], [72, ""], [99, ""], [64, "a"], [90, ""], [96, ""], [78, "g"], [60, ""], [93, ""]];
 
-function Logo({ height = 13 }) {
-  return <img src="/n4zer.png" alt="N4ZER" style={{ height, width: "auto" }} />;
-}
-
 export default function Home() {
   const [text, setText] = useState("");
   const [file, setFile] = useState(null);
@@ -103,8 +99,6 @@ export default function Home() {
       <header className="nav wrap">
         <a href="#top" className="brand">
           <span className="brand-name">Four Corners</span>
-          <span className="by">BY</span>
-          <Logo />
         </a>
         <nav className="links">
           <a href="#how">How it works</a>
@@ -335,7 +329,6 @@ export default function Home() {
 
       <footer className="foot">
         <span className="foot-left">
-          <Logo height={11} />
           FOUR CORNERS · AUTOMATED ANALYSIS, NOT LEGAL ADVICE
         </span>
         <span className="foot-right">
