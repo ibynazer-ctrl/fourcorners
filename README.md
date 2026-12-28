@@ -4,7 +4,7 @@
 
 Named for the *four corners rule*: a contract is interpreted by what's written inside it. So is every answer here.
 
-This is the website version of my [Contract Clause Finder](https://github.com/ibynazer-ctrl/contract-clause-finder). Built by Ibrahim Nazer under the N4ZER brand.
+This is the website version of my [Contract Clause Finder](https://github.com/ibynazer-ctrl/contract-clause-finder). Built by Ibrahim Nazer.
 
 ## What it does
 
