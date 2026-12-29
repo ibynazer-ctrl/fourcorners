@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-const GITHUB = "https://github.com/ibynazer-ctrl/contract-clause-finder";
+const GITHUB = "https://github.com/ibynazer-ctrl/fourcorners";
 const TICKER = ["Non-compete", "IP assignment", "Standstill", "Severance", "Residuals", "Clean team", "Garden leave", "Change in control", "Non-solicitation", "Governing law"];
 const EMPLOYMENT = ["Term & renewal", "Position & duties", "Compensation", "Termination", "Severance", "Non-compete", "Non-solicitation", "Confidentiality", "IP assignment", "Change in control", "Garden leave", "Dispute resolution", "Governing law"];
 const NDA = ["Confidential information", "Exclusions", "Permitted use", "Permitted disclosure", "Legally required disclosure", "Term & survival", "Return or destruction", "Remedies", "Residuals", "Standstill", "No-contact", "Clean team", "Refused information"];
