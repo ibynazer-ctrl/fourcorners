@@ -1,10 +1,10 @@
 # Four Corners
 
-**Read every corner of the contract.** Upload an NDA or employment agreement and Four Corners finds its key clauses, quotes each one word for word, explains it in plain English, and **checks every quote against the original document** to catch AI mistakes.
+A web app that finds the key clauses in an NDA or employment agreement, quotes and explains each one in plain English, and checks every quote against the original document.
 
-Named for the *four corners rule*: a contract is interpreted by what's written inside it. So is every answer here.
+**Live site:** https://fourcorners-seven.vercel.app
 
-This is the website version of my [Contract Clause Finder](https://github.com/ibynazer-ctrl/contract-clause-finder). Built by Ibrahim Nazer.
+The name comes from the *four corners rule*, under which a contract is interpreted by what is written inside it. Four Corners is the website version of my earlier [Contract Clause Finder](https://github.com/ibynazer-ctrl/contract-clause-finder).
 
 ## What it does
 
@@ -24,13 +24,13 @@ It explains what clauses say. It does not rate them, judge enforceability, or sa
 4. `lib/verify.js` checks every quote against the contract. Curly quotes, extra spaces and capital letters are ignored, but any changed wording, including a "…", fails the check.
 5. If Gemini is busy, it retries after 2, 4 and 8 seconds, then tries a lighter backup model.
 
-Nothing is stored. A simple daily limit per visitor keeps API costs down.
+The app does not store contracts, but it sends their text to Google's Gemini API, so avoid uploading confidential documents. A simple daily limit per visitor keeps API costs down.
 
 ## Tech
 
 Next.js (App Router) · React · Gemini API · unpdf · Vercel. Self-hosted fonts, CSS scroll-driven animations, and reduced-motion support.
 
-## Run it yourself
+## Run it locally
 
 ```bash
 npm install
@@ -43,6 +43,8 @@ npm test                     # unit tests
 
 Import the repo into Vercel, choose the Next.js preset, and add one environment variable: `GEMINI_API_KEY`.
 
----
+## Author
 
-Automated analysis, not legal advice.
+Ibrahim Nazer, Indiana University Bloomington
+
+*Automated analysis, not legal advice.*
